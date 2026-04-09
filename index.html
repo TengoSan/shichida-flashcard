@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>フラッシュカード</title>
+<title>しちだしき フラッシュカード</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 body {
   font-family: 'M PLUS Rounded 1c', 'Hiragino Kaku Gothic ProN', sans-serif;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #FF9A56 0%, #FF6B8A 100%);
   min-height: 100dvh;
   display: flex;
   justify-content: center;
@@ -23,361 +23,55 @@ body {
 .container {
   width: 100%;
   max-width: 480px;
-  padding: 20px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
+  position: relative;
 }
 
 /* === 画面切り替え === */
 .screen { display: none; flex-direction: column; flex: 1; }
 .screen.active { display: flex; }
 
-/* === トップ画面 === */
-.top-screen { align-items: center; justify-content: center; gap: 24px; }
+/* === ホーム画面 === */
+.home-screen { align-items: center; gap: 20px; padding-top: 24px; }
 .app-title {
-  font-size: 2.2rem;
+  font-size: 1.8rem;
   font-weight: 900;
   color: #fff;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
   text-align: center;
+  line-height: 1.3;
 }
 .app-subtitle {
-  font-size: 1rem;
-  color: rgba(255,255,255,0.85);
-  text-align: center;
-  margin-top: -12px;
-}
-
-/* === アップロードエリア === */
-.upload-area {
-  background: rgba(255,255,255,0.95);
-  border-radius: 20px;
-  padding: 32px 24px;
-  text-align: center;
-  border: 3px dashed #b8c1ec;
-  cursor: pointer;
-  transition: all 0.3s;
-  width: 100%;
-}
-.upload-area.dragover {
-  border-color: #667eea;
-  background: rgba(255,255,255,1);
-  transform: scale(1.02);
-}
-.upload-icon { font-size: 3rem; margin-bottom: 12px; }
-.upload-text { font-size: 1.1rem; font-weight: 700; color: #555; }
-.upload-hint { font-size: 0.85rem; color: #999; margin-top: 8px; }
-input[type="file"] { display: none; }
-
-/* === 保存済みリスト === */
-.saved-lists {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.saved-lists-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: rgba(255,255,255,0.9);
-}
-.saved-list-item {
-  background: rgba(255,255,255,0.95);
-  border-radius: 14px;
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  cursor: pointer;
-  transition: transform 0.2s;
-}
-.saved-list-item:active { transform: scale(0.97); }
-.list-info { flex: 1; }
-.list-name { font-weight: 700; font-size: 1.05rem; }
-.list-count { font-size: 0.85rem; color: #888; margin-top: 2px; }
-.list-actions { display: flex; gap: 8px; align-items: center; }
-.delete-btn {
-  background: none;
-  border: none;
-  font-size: 1.3rem;
-  color: #ccc;
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 8px;
-  transition: color 0.2s;
-}
-.delete-btn:hover { color: #e74c3c; }
-.edit-btn {
-  background: none;
-  border: none;
-  font-size: 1.3rem;
-  color: #ccc;
-  cursor: pointer;
-  padding: 4px 8px;
-  border-radius: 8px;
-  transition: color 0.2s;
-}
-.edit-btn:hover { color: #667eea; }
-.play-arrow { font-size: 1.4rem; color: #667eea; }
-
-/* === 編集画面 === */
-.edit-screen { gap: 16px; padding-top: 20px; }
-.edit-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-}
-.edit-back-btn {
-  background: rgba(255,255,255,0.2);
-  border: none;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 700;
-  font-family: inherit;
-  padding: 10px 16px;
-  border-radius: 12px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-#editListName {
-  flex: 1;
-  padding: 12px;
-  border-radius: 12px;
-  border: 2px solid rgba(255,255,255,0.5);
-  background: rgba(255,255,255,0.9);
-  font-size: 1.1rem;
-  font-weight: 700;
-  font-family: inherit;
-  color: #333;
-}
-.edit-save-btn {
-  background: #06d6a0;
-  border: none;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 900;
-  font-family: inherit;
-  padding: 12px 18px;
-  border-radius: 12px;
-  cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(6,214,160,0.4);
-}
-.edit-word-rows {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow-y: auto;
-  flex: 1;
-}
-.edit-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255,255,255,0.95);
-  border-radius: 14px;
-  padding: 12px 14px;
-}
-.edit-front, .edit-back {
-  flex: 1;
-  padding: 10px;
-  border-radius: 10px;
-  border: 2px solid #ddd;
-  font-size: 1rem;
-  font-family: inherit;
-  color: #333;
-}
-.edit-arrow { color: rgba(255,255,255,0.7); font-size: 1.1rem; flex-shrink: 0; }
-.row-delete-btn {
-  background: none;
-  border: none;
-  color: #ddd;
-  font-size: 1.2rem;
-  cursor: pointer;
-  padding: 4px;
-  flex-shrink: 0;
-  transition: color 0.2s;
-}
-.row-delete-btn:hover { color: #e74c3c; }
-.add-word-btn {
-  width: 100%;
-  padding: 16px;
-  border: 2px dashed rgba(255,255,255,0.5);
-  border-radius: 14px;
-  background: rgba(255,255,255,0.1);
-  color: rgba(255,255,255,0.9);
-  font-size: 1.1rem;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-.add-word-btn:hover { background: rgba(255,255,255,0.2); }
-
-/* === カード画面 === */
-.card-screen { align-items: center; gap: 20px; }
-.progress-bar-wrap {
-  width: 100%;
-  height: 8px;
-  background: rgba(255,255,255,0.3);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.progress-bar {
-  height: 100%;
-  background: #ffd166;
-  border-radius: 4px;
-  transition: width 0.4s ease;
-  width: 0%;
-}
-.progress-text {
-  color: rgba(255,255,255,0.9);
   font-size: 0.9rem;
-  font-weight: 700;
-  align-self: flex-end;
-}
-
-/* === カード本体 === */
-.card-container {
-  perspective: 1000px;
-  width: 100%;
-  flex: 1;
-  max-height: 380px;
-  cursor: pointer;
-}
-.card {
-  width: 100%;
-  height: 100%;
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.card.flipped { transform: rotateY(180deg); }
-.card-face {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
-  font-size: 2.5rem;
-  font-weight: 900;
+  color: rgba(255,255,255,0.9);
   text-align: center;
-  word-break: break-word;
-  line-height: 1.3;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  margin-top: -8px;
 }
-.card-front {
-  background: #fff;
-  color: #333;
-}
-.card-back {
-  background: linear-gradient(135deg, #ffd166 0%, #ef476f 100%);
-  color: #fff;
-  transform: rotateY(180deg);
-  text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
-}
-.tap-hint {
-  color: rgba(255,255,255,0.7);
-  font-size: 0.85rem;
-  font-weight: 400;
-}
-
-/* === 判定ボタン === */
-.judge-buttons {
-  display: flex;
-  gap: 16px;
+.age-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
   width: 100%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.3s;
 }
-.judge-buttons.visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-.judge-btn {
-  flex: 1;
-  padding: 18px;
-  border: none;
-  border-radius: 16px;
-  font-size: 1.3rem;
-  font-weight: 900;
+.age-btn {
+  background: rgba(255,255,255,0.95);
+  border: 3px solid transparent;
+  border-radius: 20px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
   font-family: inherit;
-  cursor: pointer;
-  transition: transform 0.2s;
 }
-.judge-btn:active { transform: scale(0.95); }
-.btn-correct {
-  background: #06d6a0;
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(6,214,160,0.4);
-}
-.btn-retry {
-  background: #ef476f;
-  color: #fff;
-  box-shadow: 0 4px 15px rgba(239,71,111,0.4);
-}
-
-/* === 結果画面 === */
-.result-screen { align-items: center; justify-content: center; gap: 20px; }
-.result-card {
-  background: rgba(255,255,255,0.95);
-  border-radius: 24px;
-  padding: 32px 24px;
-  width: 100%;
-  text-align: center;
-}
-.result-title {
-  font-size: 1.6rem;
-  font-weight: 900;
-  margin-bottom: 16px;
-}
-.result-score {
-  font-size: 3.5rem;
-  font-weight: 900;
-  color: #667eea;
-}
-.result-detail {
-  font-size: 1rem;
-  color: #888;
-  margin-top: 4px;
-}
-.result-perfect {
-  font-size: 1.5rem;
-  margin-top: 12px;
-}
-.retry-words {
-  background: rgba(255,255,255,0.95);
-  border-radius: 16px;
-  padding: 20px;
-  width: 100%;
-  max-height: 200px;
-  overflow-y: auto;
-}
-.retry-words-title {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #ef476f;
-  margin-bottom: 10px;
-}
-.retry-word-item {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-  border-bottom: 1px solid #eee;
-  font-size: 0.95rem;
-}
-.retry-word-item:last-child { border-bottom: none; }
-
-/* === 共通ボタン === */
+.age-btn.selected { border-color: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.15); transform: scale(1.03); }
+.age-btn:active { transform: scale(0.97); }
+.age-emoji { font-size: 2.2rem; }
+.age-label { font-size: 1.1rem; font-weight: 900; color: #555; margin-top: 4px; }
+.age-desc { font-size: 0.75rem; color: #999; margin-top: 2px; }
+.home-actions { display: flex; flex-direction: column; gap: 12px; width: 100%; }
 .action-btn {
   width: 100%;
   padding: 18px;
@@ -392,350 +86,961 @@ input[type="file"] { display: none; }
 .action-btn:active { transform: scale(0.95); }
 .btn-primary {
   background: #fff;
-  color: #667eea;
+  color: #FF6B8A;
   box-shadow: 0 4px 15px rgba(0,0,0,0.1);
 }
 .btn-secondary {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.25);
   color: #fff;
+  font-size: 1rem;
+}
+.settings-link {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255,255,255,0.3);
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* === アニメーション === */
+/* === カテゴリ選択画面 === */
+.category-screen { gap: 16px; padding-top: 8px; }
+.screen-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.back-btn {
+  background: rgba(255,255,255,0.25);
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.screen-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #fff;
+}
+.category-group-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  margin-top: 8px;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+.cat-tile {
+  background: rgba(255,255,255,0.2);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 12px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  opacity: 0.6;
+}
+.cat-tile.selected {
+  background: rgba(255,255,255,0.95);
+  border-color: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  opacity: 1;
+}
+.cat-tile .cat-emoji { font-size: 1.8rem; }
+.cat-tile .cat-name { font-size: 0.75rem; font-weight: 700; color: #555; margin-top: 4px; }
+.cat-tile:not(.selected) .cat-name { color: rgba(255,255,255,0.9); }
+.session-size-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+.session-size-label { font-size: 0.85rem; color: rgba(255,255,255,0.9); font-weight: 700; }
+.size-btn {
+  background: rgba(255,255,255,0.3);
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+}
+.size-btn.selected {
+  background: #fff;
+  color: #FF6B8A;
+  border-color: #fff;
+}
+.category-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* === フラッシュ画面 === */
+.flash-screen {
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  background: #fff;
+  border-radius: 0;
+  position: relative;
+  height: 100dvh;
+  margin: -16px;
+  padding: 12px 16px 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+.flash-progress {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+.progress-bar-wrap {
+  flex: 1;
+  height: 6px;
+  background: #eee;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #FF9A56, #FF6B8A);
+  border-radius: 3px;
+  transition: width 0.3s;
+  width: 0%;
+}
+.progress-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #aaa;
+  white-space: nowrap;
+}
+.flash-card-area {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.flash-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+.flash-card-emoji {
+  font-size: clamp(6rem, 22vw, 11rem);
+  line-height: 1.1;
+}
+.flash-card-char {
+  font-size: clamp(8rem, 28vw, 14rem);
+  font-weight: 900;
+  color: #333;
+  line-height: 1.1;
+}
+.flash-card-name {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  font-weight: 900;
+  color: #333;
+  margin-top: 8px;
+  text-align: center;
+}
+.flash-card-sub {
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  font-weight: 700;
+  color: #888;
+  margin-top: 4px;
+}
+/* ドッツカード用 */
+.dots-canvas {
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 1;
+}
+/* カード切替アニメーション */
+.card-enter {
+  animation: cardEnter 0.15s ease-out forwards;
+}
+.card-exit {
+  animation: cardExit 0.12s ease-in forwards;
+}
+@keyframes cardEnter {
+  from { transform: translateX(60px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes cardExit {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-60px); opacity: 0; }
+}
+/* 両面フラッシュ用フリップ */
+.card-flip-to-text {
+  animation: flipToText 0.25s ease-in-out forwards;
+}
+@keyframes flipToText {
+  0% { transform: scaleX(1); }
+  50% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+.flash-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 0;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+.flash-ctrl-btn {
+  background: #f0f0f0;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.3rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.flash-stop-btn {
+  background: #FF6B8A;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+/* アウトプットモードの「？」オーバーレイ */
+.output-overlay {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  font-weight: 900;
+  color: #FF6B8A;
+  cursor: pointer;
+  z-index: 10;
+  animation: fadeIn 0.2s ease;
+}
+.output-overlay .output-hint {
+  font-size: 1rem;
+  color: #aaa;
+  margin-top: 8px;
+}
+.output-overlay.hidden { display: none; }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* === 完了画面 === */
+.complete-screen {
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.complete-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 24px;
+  padding: 40px 24px;
+  width: 100%;
+  text-align: center;
+}
+.complete-emoji { font-size: 4rem; margin-bottom: 8px; }
+.complete-title {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #333;
+}
+.complete-detail {
+  font-size: 1.1rem;
+  color: #888;
+  margin-top: 8px;
+}
+/* 紙吹雪 */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 100;
+}
+.confetti {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: confettiFall 2.5s ease-in forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* === 設定画面 === */
+.settings-screen { gap: 16px; padding-top: 8px; }
+.settings-section {
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  padding: 16px 20px;
+}
+.settings-section-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #999;
+  margin-bottom: 10px;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+.setting-label { font-size: 1rem; font-weight: 700; }
+.setting-value { font-size: 0.9rem; color: #888; }
+.speed-slider {
+  width: 100%;
+  margin-top: 4px;
+  accent-color: #FF6B8A;
+}
+.toggle-switch {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  background: #ddd;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.3s;
+  border: none;
+  padding: 0;
+}
+.toggle-switch.on { background: #FF6B8A; }
+.toggle-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle-switch.on::after { transform: translateX(24px); }
+.age-select-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.age-select-btn {
+  background: #f0f0f0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+.age-select-btn.selected {
+  background: #FF6B8A;
+  color: #fff;
+  border-color: #FF6B8A;
+}
+
+/* === カスタムカード編集画面 === */
+.custom-screen { gap: 12px; padding-top: 8px; }
+.custom-rows {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.custom-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.custom-emoji-input {
+  width: 56px;
+  padding: 8px;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  font-size: 1.5rem;
+  text-align: center;
+  font-family: inherit;
+}
+.custom-name-input {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+.custom-delete-btn {
+  background: none;
+  border: none;
+  color: #ccc;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.custom-delete-btn:hover { color: #e74c3c; }
+.add-custom-btn {
+  width: 100%;
+  padding: 14px;
+  border: 2px dashed rgba(255,255,255,0.5);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.9);
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* === 共通 === */
+.pop-in { animation: popIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
 @keyframes popIn {
   0% { transform: scale(0.8); opacity: 0; }
   100% { transform: scale(1); opacity: 1; }
 }
-.pop-in { animation: popIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
 </style>
 </head>
 <body>
 <div class="container">
 
-  <!-- トップ画面 -->
-  <div id="topScreen" class="screen top-screen active">
-    <div class="app-title">フラッシュカード</div>
-    <div class="app-subtitle">たんごリストをよみこんで べんきょうしよう！</div>
+  <!-- ホーム画面 -->
+  <div id="homeScreen" class="screen home-screen active">
+    <button class="settings-link" id="btnSettings">⚙</button>
+    <div class="app-title">しちだしき<br>フラッシュカード</div>
+    <div class="app-subtitle">みぎのうを きたえよう！</div>
 
-    <div class="upload-area" id="uploadArea">
-      <div class="upload-icon">📂</div>
-      <div class="upload-text">ファイルをえらぶ</div>
-      <div class="upload-hint">CSV・テキストファイル（カンマ or タブ区切り）</div>
-      <input type="file" id="fileInput" accept=".csv,.txt,.tsv">
+    <div class="age-grid" id="ageGrid">
+      <button class="age-btn selected" data-age="0-1">
+        <div class="age-emoji">👶</div>
+        <div class="age-label">0〜1さい</div>
+        <div class="age-desc">ゆっくり えカード</div>
+      </button>
+      <button class="age-btn" data-age="1-2">
+        <div class="age-emoji">🧒</div>
+        <div class="age-label">1〜2さい</div>
+        <div class="age-desc">こっき・ひらがなも</div>
+      </button>
+      <button class="age-btn" data-age="2-3">
+        <div class="age-emoji">👧</div>
+        <div class="age-label">2〜3さい</div>
+        <div class="age-desc">りょうめんフラッシュ</div>
+      </button>
+      <button class="age-btn" data-age="3+">
+        <div class="age-emoji">🧒</div>
+        <div class="age-label">3さい〜</div>
+        <div class="age-desc">アウトプットモード</div>
+      </button>
     </div>
 
-    <button class="action-btn btn-primary" id="btnNewList">✏ あたらしい リストを つくる</button>
-
-    <div class="saved-lists" id="savedLists"></div>
+    <div class="home-actions">
+      <button class="action-btn btn-primary" id="btnQuickStart">▶ クイックスタート</button>
+      <button class="action-btn btn-secondary" id="btnSelectCategory">カテゴリを えらぶ</button>
+    </div>
   </div>
 
-  <!-- 編集画面 -->
-  <div id="editScreen" class="screen edit-screen">
-    <div class="edit-header">
-      <button class="edit-back-btn" id="btnEditBack">← もどる</button>
-      <input id="editListName" type="text" placeholder="リスト名">
-      <button class="edit-save-btn" id="btnEditSave">ほぞん</button>
+  <!-- カテゴリ選択画面 -->
+  <div id="categoryScreen" class="screen category-screen">
+    <div class="screen-header">
+      <button class="back-btn" id="btnCatBack">← もどる</button>
+      <div class="screen-title">カテゴリを えらぶ</div>
     </div>
-    <div id="editWordRows" class="edit-word-rows"></div>
-    <button class="add-word-btn" id="btnAddWord">＋ たんごを ついか</button>
+    <div class="category-scroll" id="categoryList"></div>
+    <div class="session-size-row">
+      <span class="session-size-label">まいすう：</span>
+      <button class="size-btn" data-size="10">10</button>
+      <button class="size-btn selected" data-size="20">20</button>
+      <button class="size-btn" data-size="50">50</button>
+      <button class="size-btn" data-size="100">100</button>
+    </div>
+    <button class="action-btn btn-primary" id="btnStartFlash" style="margin-top:8px;">スタート！</button>
   </div>
 
-  <!-- カード画面 -->
-  <div id="cardScreen" class="screen card-screen">
-    <div class="progress-text" id="progressText">1 / 10</div>
-    <div class="progress-bar-wrap">
-      <div class="progress-bar" id="progressBar"></div>
+  <!-- フラッシュ画面 -->
+  <div id="flashScreen" class="screen flash-screen">
+    <div class="flash-progress">
+      <div class="progress-bar-wrap"><div class="progress-bar" id="flashProgressBar"></div></div>
+      <div class="progress-text" id="flashProgressText">0 / 0</div>
+    </div>
+    <div class="flash-card-area" id="flashCardArea">
+      <div class="flash-card" id="flashCard"></div>
+      <div class="output-overlay hidden" id="outputOverlay">？<div class="output-hint">タップして こたえをみる</div></div>
+    </div>
+    <div class="flash-controls">
+      <button class="flash-ctrl-btn" id="btnPause">⏸</button>
+      <button class="flash-ctrl-btn" id="btnMute">🔊</button>
+      <button class="flash-stop-btn" id="btnStopFlash">やめる</button>
+    </div>
+  </div>
+
+  <!-- 完了画面 -->
+  <div id="completeScreen" class="screen complete-screen">
+    <div class="complete-card pop-in">
+      <div class="complete-emoji">🎉</div>
+      <div class="complete-title">おしまい！</div>
+      <div class="complete-detail" id="completeDetail">20まい みたよ！</div>
+    </div>
+    <button class="action-btn btn-primary" id="btnReplay">もういちど</button>
+    <button class="action-btn btn-secondary" id="btnChangeCategory">カテゴリを かえる</button>
+    <button class="action-btn btn-secondary" id="btnCompleteHome">ホームに もどる</button>
+  </div>
+
+  <!-- 設定画面 -->
+  <div id="settingsScreen" class="screen settings-screen">
+    <div class="screen-header">
+      <button class="back-btn" id="btnSettingsBack">← もどる</button>
+      <div class="screen-title">おやの せってい</div>
     </div>
 
-    <div class="card-container" id="cardContainer">
-      <div class="card" id="card">
-        <div class="card-face card-front" id="cardFront"></div>
-        <div class="card-face card-back" id="cardBack"></div>
+    <div class="settings-section">
+      <div class="settings-section-title">ねんれいモード</div>
+      <div class="age-select-row" id="settingsAgeRow">
+        <button class="age-select-btn selected" data-age="0-1">0〜1さい</button>
+        <button class="age-select-btn" data-age="1-2">1〜2さい</button>
+        <button class="age-select-btn" data-age="2-3">2〜3さい</button>
+        <button class="age-select-btn" data-age="3+">3さい〜</button>
       </div>
     </div>
-    <div class="tap-hint" id="tapHint">タップしてめくる</div>
 
-    <div class="judge-buttons" id="judgeButtons">
-      <button class="judge-btn btn-retry" id="btnRetry">✕ もういちど</button>
-      <button class="judge-btn btn-correct" id="btnCorrect">◯ わかった</button>
+    <div class="settings-section">
+      <div class="settings-section-title">フラッシュそくど</div>
+      <div class="setting-row">
+        <span class="setting-label">はやい</span>
+        <span class="setting-value" id="speedValue">1.0びょう</span>
+        <span class="setting-label">ゆっくり</span>
+      </div>
+      <input type="range" class="speed-slider" id="speedSlider" min="0.3" max="2.0" step="0.1" value="1.0">
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">きのう</div>
+      <div class="setting-row">
+        <span class="setting-label">🔊 おんせい よみあげ</span>
+        <button class="toggle-switch on" id="toggleVoice"></button>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">🔄 りょうめんフラッシュ</span>
+        <button class="toggle-switch" id="toggleBothSide"></button>
+      </div>
+      <div class="setting-row">
+        <span class="setting-label">💬 アウトプットモード</span>
+        <button class="toggle-switch" id="toggleOutput"></button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">カスタムカード</div>
+      <div class="setting-row">
+        <span class="setting-label" id="customCardCount">0まい</span>
+        <button class="back-btn" id="btnEditCustom">へんしゅう ▶</button>
+      </div>
     </div>
   </div>
 
-  <!-- 結果画面 -->
-  <div id="resultScreen" class="screen result-screen">
-    <div class="result-card pop-in">
-      <div class="result-title">けっか</div>
-      <div class="result-score" id="resultScore">0%</div>
-      <div class="result-detail" id="resultDetail">0 / 0 もん せいかい</div>
-      <div class="result-perfect" id="resultPerfect"></div>
+  <!-- カスタムカード編集画面 -->
+  <div id="customScreen" class="screen custom-screen">
+    <div class="screen-header">
+      <button class="back-btn" id="btnCustomBack">← もどる</button>
+      <div class="screen-title">カスタムカード</div>
+      <button class="back-btn" id="btnCustomSave" style="margin-left:auto;background:#06d6a0;">ほぞん</button>
     </div>
-    <div class="retry-words" id="retryWords" style="display:none;">
-      <div class="retry-words-title">もういちど れんしゅう するもの</div>
-      <div id="retryWordsList"></div>
-    </div>
-    <button class="action-btn btn-primary" id="btnRetryAll" style="display:none;">もういちど（まちがえたものだけ）</button>
-    <button class="action-btn btn-primary" id="btnRestart">はじめからやりなおす</button>
-    <button class="action-btn btn-secondary" id="btnBackToTop">トップにもどる</button>
+    <div class="custom-rows" id="customRows"></div>
+    <button class="add-custom-btn" id="btnAddCustom">＋ カードを ついか</button>
   </div>
 
 </div>
 
 <script>
-// === 状態管理 ===
-let currentDeck = [];      // 現在の出題リスト [{front, back}, ...]
-let currentIndex = 0;      // 現在のカード番号
-let correctWords = [];     // 正解した単語
-let retryWords = [];       // もう一度の単語
-let currentListName = '';  // 現在のリスト名
-let allWords = [];         // 元の全単語リスト
+// ============================================================
+// カードデータ
+// ============================================================
+const CARD_DATA = {
+  food_vegetable: [
+    {emoji:'🥕',name:'にんじん'},{emoji:'🥬',name:'キャベツ'},{emoji:'🍅',name:'トマト'},
+    {emoji:'🥒',name:'きゅうり'},{emoji:'🍆',name:'なす'},{emoji:'🌽',name:'とうもろこし'},
+    {emoji:'🥦',name:'ブロッコリー'},{emoji:'🧅',name:'たまねぎ'},{emoji:'🥔',name:'じゃがいも'},
+    {emoji:'🍠',name:'さつまいも'},{emoji:'🧄',name:'にんにく'},{emoji:'🫑',name:'ピーマン'},
+    {emoji:'🥬',name:'ほうれんそう'},{emoji:'🥕',name:'だいこん'},{emoji:'🫘',name:'えだまめ'},
+    {emoji:'🍄',name:'きのこ'},{emoji:'🌶️',name:'とうがらし'},{emoji:'🥜',name:'らっかせい'},
+  ],
+  food_fruit: [
+    {emoji:'🍎',name:'りんご'},{emoji:'🍊',name:'みかん'},{emoji:'🍌',name:'バナナ'},
+    {emoji:'🍇',name:'ぶどう'},{emoji:'🍓',name:'いちご'},{emoji:'🍑',name:'もも'},
+    {emoji:'🍈',name:'メロン'},{emoji:'🍉',name:'すいか'},{emoji:'🍋',name:'レモン'},
+    {emoji:'🥝',name:'キウイ'},{emoji:'🍐',name:'なし'},{emoji:'🫐',name:'ブルーベリー'},
+    {emoji:'🥭',name:'マンゴー'},{emoji:'🍒',name:'さくらんぼ'},{emoji:'🍍',name:'パイナップル'},
+    {emoji:'🥥',name:'ココナッツ'},{emoji:'🫒',name:'オリーブ'},
+  ],
+  food_snack: [
+    {emoji:'🍩',name:'ドーナツ'},{emoji:'🍪',name:'クッキー'},{emoji:'🎂',name:'ケーキ'},
+    {emoji:'🍫',name:'チョコレート'},{emoji:'🍬',name:'キャンディ'},{emoji:'🍭',name:'ペロペロキャンディ'},
+    {emoji:'🍦',name:'アイスクリーム'},{emoji:'🧁',name:'カップケーキ'},{emoji:'🥞',name:'パンケーキ'},
+    {emoji:'🍡',name:'だんご'},{emoji:'🍘',name:'せんべい'},{emoji:'🍮',name:'プリン'},
+    {emoji:'🍰',name:'ショートケーキ'},{emoji:'🥧',name:'パイ'},
+  ],
+  animals: [
+    {emoji:'🐶',name:'いぬ'},{emoji:'🐱',name:'ねこ'},{emoji:'🐰',name:'うさぎ'},
+    {emoji:'🐻',name:'くま'},{emoji:'🐼',name:'パンダ'},{emoji:'🐨',name:'コアラ'},
+    {emoji:'🦁',name:'ライオン'},{emoji:'🐯',name:'とら'},{emoji:'🐮',name:'うし'},
+    {emoji:'🐷',name:'ぶた'},{emoji:'🐸',name:'かえる'},{emoji:'🐔',name:'にわとり'},
+    {emoji:'🐧',name:'ペンギン'},{emoji:'🦊',name:'きつね'},{emoji:'🐺',name:'おおかみ'},
+    {emoji:'🦒',name:'キリン'},{emoji:'🐘',name:'ぞう'},{emoji:'🦓',name:'しまうま'},
+    {emoji:'🐵',name:'さる'},{emoji:'🐿️',name:'リス'},{emoji:'🦔',name:'ハリネズミ'},
+    {emoji:'🐬',name:'イルカ'},{emoji:'🐳',name:'くじら'},{emoji:'🦈',name:'サメ'},
+    {emoji:'🐙',name:'たこ'},{emoji:'🦑',name:'いか'},{emoji:'🐢',name:'かめ'},
+    {emoji:'🦋',name:'ちょうちょ'},{emoji:'🐝',name:'はち'},{emoji:'🐞',name:'てんとうむし'},
+  ],
+  vehicles: [
+    {emoji:'🚗',name:'くるま'},{emoji:'🚌',name:'バス'},{emoji:'🚑',name:'きゅうきゅうしゃ'},
+    {emoji:'🚒',name:'しょうぼうしゃ'},{emoji:'🚓',name:'パトカー'},{emoji:'🚕',name:'タクシー'},
+    {emoji:'🚂',name:'きかんしゃ'},{emoji:'🚄',name:'しんかんせん'},{emoji:'✈️',name:'ひこうき'},
+    {emoji:'🚁',name:'ヘリコプター'},{emoji:'🚢',name:'ふね'},{emoji:'🚲',name:'じてんしゃ'},
+    {emoji:'🏍️',name:'オートバイ'},{emoji:'🚀',name:'ロケット'},{emoji:'🚜',name:'トラクター'},
+    {emoji:'🚛',name:'トラック'},{emoji:'🛴',name:'キックボード'},{emoji:'⛵',name:'ヨット'},
+  ],
+  body: [
+    {emoji:'👀',name:'め'},{emoji:'👃',name:'はな'},{emoji:'👄',name:'くち'},
+    {emoji:'👂',name:'みみ'},{emoji:'🖐️',name:'て'},{emoji:'🦶',name:'あし'},
+    {emoji:'💪',name:'うで'},{emoji:'🦷',name:'は'},{emoji:'👅',name:'した'},
+    {emoji:'🫀',name:'しんぞう'},{emoji:'🧠',name:'のう'},{emoji:'🦴',name:'ほね'},
+    {emoji:'💅',name:'つめ'},{emoji:'👆',name:'ゆび'},
+  ],
+  nature: [
+    {emoji:'🌸',name:'さくら'},{emoji:'🌻',name:'ひまわり'},{emoji:'🌹',name:'バラ'},
+    {emoji:'🌷',name:'チューリップ'},{emoji:'🌳',name:'き'},{emoji:'🌲',name:'まつ'},
+    {emoji:'🍁',name:'もみじ'},{emoji:'🌊',name:'うみ'},{emoji:'⛰️',name:'やま'},
+    {emoji:'🌙',name:'つき'},{emoji:'⭐',name:'ほし'},{emoji:'☀️',name:'たいよう'},
+    {emoji:'🌈',name:'にじ'},{emoji:'☁️',name:'くも'},{emoji:'❄️',name:'ゆき'},
+    {emoji:'🌕',name:'まんげつ'},{emoji:'🔥',name:'ひ'},{emoji:'💧',name:'みず'},
+    {emoji:'🪨',name:'いし'},{emoji:'🌾',name:'いね'},
+  ],
+  daily: [
+    {emoji:'🏠',name:'いえ'},{emoji:'🛏️',name:'ベッド'},{emoji:'🪑',name:'いす'},
+    {emoji:'🚪',name:'ドア'},{emoji:'📺',name:'テレビ'},{emoji:'📱',name:'スマホ'},
+    {emoji:'⏰',name:'とけい'},{emoji:'🔑',name:'かぎ'},{emoji:'📚',name:'ほん'},
+    {emoji:'✏️',name:'えんぴつ'},{emoji:'✂️',name:'はさみ'},{emoji:'🎒',name:'ランドセル'},
+    {emoji:'👟',name:'くつ'},{emoji:'👕',name:'シャツ'},{emoji:'🧢',name:'ぼうし'},
+    {emoji:'🍽️',name:'おさら'},{emoji:'🥄',name:'スプーン'},{emoji:'🥢',name:'おはし'},
+    {emoji:'🪥',name:'はブラシ'},{emoji:'🛁',name:'おふろ'},
+  ],
+  hiragana: [
+    'あ','い','う','え','お','か','き','く','け','こ',
+    'さ','し','す','せ','そ','た','ち','つ','て','と',
+    'な','に','ぬ','ね','の','は','ひ','ふ','へ','ほ',
+    'ま','み','む','め','も','や','ゆ','よ',
+    'ら','り','る','れ','ろ','わ','を','ん'
+  ],
+  katakana: [
+    'ア','イ','ウ','エ','オ','カ','キ','ク','ケ','コ',
+    'サ','シ','ス','セ','ソ','タ','チ','ツ','テ','ト',
+    'ナ','ニ','ヌ','ネ','ノ','ハ','ヒ','フ','ヘ','ホ',
+    'マ','ミ','ム','メ','モ','ヤ','ユ','ヨ',
+    'ラ','リ','ル','レ','ロ','ワ','ヲ','ン'
+  ],
+  flags: [
+    {emoji:'🇯🇵',name:'にほん'},{emoji:'🇺🇸',name:'アメリカ'},{emoji:'🇬🇧',name:'イギリス'},
+    {emoji:'🇫🇷',name:'フランス'},{emoji:'🇩🇪',name:'ドイツ'},{emoji:'🇮🇹',name:'イタリア'},
+    {emoji:'🇪🇸',name:'スペイン'},{emoji:'🇨🇳',name:'ちゅうごく'},{emoji:'🇰🇷',name:'かんこく'},
+    {emoji:'🇧🇷',name:'ブラジル'},{emoji:'🇦🇺',name:'オーストラリア'},{emoji:'🇨🇦',name:'カナダ'},
+    {emoji:'🇮🇳',name:'インド'},{emoji:'🇷🇺',name:'ロシア'},{emoji:'🇲🇽',name:'メキシコ'},
+    {emoji:'🇪🇬',name:'エジプト'},{emoji:'🇹🇭',name:'タイ'},{emoji:'🇻🇳',name:'ベトナム'},
+    {emoji:'🇸🇪',name:'スウェーデン'},{emoji:'🇳🇴',name:'ノルウェー'},{emoji:'🇫🇮',name:'フィンランド'},
+    {emoji:'🇳🇿',name:'ニュージーランド'},{emoji:'🇦🇷',name:'アルゼンチン'},{emoji:'🇹🇷',name:'トルコ'},
+    {emoji:'🇸🇦',name:'サウジアラビア'},{emoji:'🇰🇪',name:'ケニア'},{emoji:'🇿🇦',name:'みなみアフリカ'},
+    {emoji:'🇵🇪',name:'ペルー'},{emoji:'🇬🇷',name:'ギリシャ'},{emoji:'🇵🇹',name:'ポルトガル'},
+  ],
+  colors: [
+    {emoji:'🔴',name:'あか',bg:'#e74c3c'},{emoji:'🟠',name:'オレンジ',bg:'#e67e22'},
+    {emoji:'🟡',name:'きいろ',bg:'#f1c40f'},{emoji:'🟢',name:'みどり',bg:'#2ecc71'},
+    {emoji:'🔵',name:'あお',bg:'#3498db'},{emoji:'🟣',name:'むらさき',bg:'#9b59b6'},
+    {emoji:'🟤',name:'ちゃいろ',bg:'#8B4513'},{emoji:'⚫',name:'くろ',bg:'#333'},
+    {emoji:'⚪',name:'しろ',bg:'#f0f0f0'},{emoji:'🩷',name:'ピンク',bg:'#FF69B4'},
+    {emoji:'🩵',name:'みずいろ',bg:'#87CEEB'},{emoji:'🟨',name:'きんいろ',bg:'#FFD700'},
+  ],
+  shapes: [
+    {emoji:'⭕',name:'まる'},{emoji:'🔶',name:'ひしがた'},{emoji:'🔺',name:'さんかく'},
+    {emoji:'⬛',name:'しかく'},{emoji:'💠',name:'ダイヤ'},{emoji:'⬟',name:'ごかく'},
+    {emoji:'❤️',name:'ハート'},{emoji:'⭐',name:'ほし'},{emoji:'🔷',name:'ひしがた'},
+  ],
+  numbers: [
+    {char:'1',name:'いち'},{char:'2',name:'に'},{char:'3',name:'さん'},
+    {char:'4',name:'よん'},{char:'5',name:'ご'},{char:'6',name:'ろく'},
+    {char:'7',name:'なな'},{char:'8',name:'はち'},{char:'9',name:'きゅう'},
+    {char:'10',name:'じゅう'},{char:'11',name:'じゅういち'},{char:'12',name:'じゅうに'},
+    {char:'13',name:'じゅうさん'},{char:'14',name:'じゅうよん'},{char:'15',name:'じゅうご'},
+    {char:'16',name:'じゅうろく'},{char:'17',name:'じゅうなな'},{char:'18',name:'じゅうはち'},
+    {char:'19',name:'じゅうきゅう'},{char:'20',name:'にじゅう'},
+  ],
+  kanji: [
+    {char:'山',name:'やま'},{char:'川',name:'かわ'},{char:'日',name:'ひ'},
+    {char:'月',name:'つき'},{char:'火',name:'ひ'},{char:'水',name:'みず'},
+    {char:'木',name:'き'},{char:'金',name:'きん'},{char:'土',name:'つち'},
+    {char:'一',name:'いち'},{char:'二',name:'に'},{char:'三',name:'さん'},
+    {char:'大',name:'おおきい'},{char:'小',name:'ちいさい'},{char:'上',name:'うえ'},
+    {char:'下',name:'した'},{char:'左',name:'ひだり'},{char:'右',name:'みぎ'},
+    {char:'人',name:'ひと'},{char:'口',name:'くち'},{char:'手',name:'て'},
+    {char:'目',name:'め'},{char:'耳',name:'みみ'},{char:'足',name:'あし'},
+    {char:'花',name:'はな'},{char:'空',name:'そら'},{char:'雨',name:'あめ'},
+    {char:'犬',name:'いぬ'},{char:'猫',name:'ねこ'},{char:'魚',name:'さかな'},
+  ],
+};
 
-// === DOM要素 ===
+// カテゴリ定義
+const CATEGORIES = {
+  food_vegetable: { name: 'やさい', emoji: '🥕', group: 'かなえちゃん' },
+  food_fruit:    { name: 'くだもの', emoji: '🍎', group: 'かなえちゃん' },
+  food_snack:    { name: 'おやつ', emoji: '🍩', group: 'かなえちゃん' },
+  animals:       { name: 'どうぶつ', emoji: '🐶', group: 'かなえちゃん' },
+  vehicles:      { name: 'のりもの', emoji: '🚗', group: 'かなえちゃん' },
+  body:          { name: 'からだ', emoji: '🖐️', group: 'かなえちゃん' },
+  nature:        { name: 'しぜん', emoji: '🌸', group: 'かなえちゃん' },
+  daily:         { name: 'せいかつ', emoji: '🏠', group: 'かなえちゃん' },
+  dots:          { name: 'ドッツ', emoji: '🔴', group: 'ドッツカード' },
+  hiragana:      { name: 'ひらがな', emoji: 'あ', group: 'もじカード' },
+  katakana:      { name: 'カタカナ', emoji: 'ア', group: 'もじカード' },
+  flags:         { name: 'こっき', emoji: '🏁', group: 'こっき' },
+  colors:        { name: 'いろ', emoji: '🌈', group: 'きそがいねん' },
+  shapes:        { name: 'かたち', emoji: '🔶', group: 'きそがいねん' },
+  numbers:       { name: 'すうじ', emoji: '🔢', group: 'きそがいねん' },
+  kanji:         { name: 'かんじ', emoji: '漢', group: 'かんじ' },
+  custom:        { name: 'カスタム', emoji: '✨', group: 'カスタム' },
+};
+
+// 年齢モード定義
+const AGE_MODES = {
+  '0-1': {
+    speed: 1.0,
+    categories: ['food_vegetable','food_fruit','animals','vehicles','body','nature','daily'],
+    bothSideFlash: false, outputMode: false,
+  },
+  '1-2': {
+    speed: 0.8,
+    categories: ['food_vegetable','food_fruit','food_snack','animals','vehicles','body','nature','daily','flags','hiragana','colors','shapes'],
+    bothSideFlash: false, outputMode: false,
+  },
+  '2-3': {
+    speed: 0.7,
+    categories: ['food_vegetable','food_fruit','food_snack','animals','vehicles','body','nature','daily','flags','hiragana','katakana','colors','shapes','numbers','dots'],
+    bothSideFlash: true, outputMode: false,
+  },
+  '3+': {
+    speed: 0.5,
+    categories: Object.keys(CATEGORIES).filter(k => k !== 'custom'),
+    bothSideFlash: true, outputMode: true,
+  },
+};
+
+// ============================================================
+// 状態管理
+// ============================================================
 const $ = id => document.getElementById(id);
 
-// === 画面切り替え ===
+let settings = {
+  ageMode: '0-1',
+  speed: 1.0,
+  sessionSize: 20,
+  voiceEnabled: true,
+  bothSideFlash: false,
+  outputMode: false,
+};
+
+let selectedCategories = new Set();
+let flashDeck = [];
+let flashIndex = 0;
+let flashTimer = null;
+let flashPaused = false;
+let lastSessionCategories = [];
+let lastSessionDeck = [];
+
+// ============================================================
+// LocalStorage
+// ============================================================
+function loadSettings() {
+  try {
+    const s = JSON.parse(localStorage.getItem('shichida_settings'));
+    if (s) Object.assign(settings, s);
+  } catch {}
+  applyAgeMode(settings.ageMode);
+}
+
+function saveSettings() {
+  localStorage.setItem('shichida_settings', JSON.stringify(settings));
+}
+
+function loadCustomCards() {
+  try {
+    return JSON.parse(localStorage.getItem('shichida_custom_cards')) || [];
+  } catch { return []; }
+}
+
+function saveCustomCards(cards) {
+  localStorage.setItem('shichida_custom_cards', JSON.stringify(cards));
+}
+
+// ============================================================
+// 画面切り替え
+// ============================================================
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   $(id).classList.add('active');
 }
 
-// === ファイルアップロード ===
-const uploadArea = $('uploadArea');
-const fileInput = $('fileInput');
+// ============================================================
+// 年齢モード
+// ============================================================
+function applyAgeMode(mode) {
+  settings.ageMode = mode;
+  const m = AGE_MODES[mode];
+  settings.speed = m.speed;
+  settings.bothSideFlash = m.bothSideFlash;
+  settings.outputMode = m.outputMode;
 
-uploadArea.addEventListener('click', () => fileInput.click());
-uploadArea.addEventListener('dragover', e => {
-  e.preventDefault();
-  uploadArea.classList.add('dragover');
-});
-uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
-uploadArea.addEventListener('drop', e => {
-  e.preventDefault();
-  uploadArea.classList.remove('dragover');
-  if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
-});
-fileInput.addEventListener('change', e => {
-  if (e.target.files.length > 0) handleFile(e.target.files[0]);
-  fileInput.value = '';
-});
+  // ホーム画面のボタン更新
+  document.querySelectorAll('#ageGrid .age-btn').forEach(btn => {
+    btn.classList.toggle('selected', btn.dataset.age === mode);
+  });
+  // 設定画面のボタン更新
+  document.querySelectorAll('#settingsAgeRow .age-select-btn').forEach(btn => {
+    btn.classList.toggle('selected', btn.dataset.age === mode);
+  });
 
-function handleFile(file) {
-  const reader = new FileReader();
-  reader.onload = e => {
-    const text = e.target.result;
-    const words = parseWordList(text);
-    if (words.length === 0) {
-      alert('たんごが みつかりませんでした。\nCSVまたはタブ区切りのファイルを えらんでください。');
-      return;
-    }
-    // ファイル名から拡張子を除いたものをリスト名に
-    const name = file.name.replace(/\.[^.]+$/, '') || 'たんごリスト';
-    saveList(name, words);
-    renderSavedLists();
-    startGame(name, words);
-  };
-  reader.readAsText(file);
+  updateSettingsUI();
+  saveSettings();
 }
 
-// === ファイル解析 ===
-function parseWordList(text) {
-  const lines = text.split(/\r?\n/).filter(line => line.trim() !== '');
-  if (lines.length === 0) return [];
+// ============================================================
+// カテゴリ選択画面
+// ============================================================
+function renderCategoryList() {
+  const available = AGE_MODES[settings.ageMode].categories;
+  const groups = {};
+  available.forEach(key => {
+    const cat = CATEGORIES[key];
+    if (!groups[cat.group]) groups[cat.group] = [];
+    groups[cat.group].push(key);
+  });
 
-  const words = [];
-  // 1行目がヘッダーか判定（front/back, 表/裏, 英語/日本語 などが含まれるか）
-  const headerPatterns = /^(front|back|表|裏|英語|日本語|english|japanese|question|answer|問題|答え)/i;
-  let startIndex = 0;
-  if (lines.length > 1) {
-    const firstLine = lines[0];
-    // 区切り文字で分割してヘッダーパターンに一致するか確認
-    const parts = firstLine.includes('\t') ? firstLine.split('\t') : firstLine.split(',');
-    if (parts.length >= 2 && (headerPatterns.test(parts[0].trim()) || headerPatterns.test(parts[1].trim()))) {
-      startIndex = 1;
-    }
+  // カスタムカードがある場合は追加
+  const custom = loadCustomCards();
+  if (custom.length > 0) {
+    groups['カスタム'] = ['custom'];
   }
 
-  for (let i = startIndex; i < lines.length; i++) {
-    const line = lines[i];
-    let parts;
-    // タブ区切りを優先
-    if (line.includes('\t')) {
-      parts = line.split('\t');
+  let html = '';
+  for (const [groupName, keys] of Object.entries(groups)) {
+    html += `<div class="category-group-title">${groupName}</div><div class="category-grid">`;
+    keys.forEach(key => {
+      const cat = CATEGORIES[key];
+      const sel = selectedCategories.has(key) ? 'selected' : '';
+      html += `<button class="cat-tile ${sel}" data-cat="${key}">
+        <div class="cat-emoji">${cat.emoji}</div>
+        <div class="cat-name">${cat.name}</div>
+      </button>`;
+    });
+    html += '</div>';
+  }
+  $('categoryList').innerHTML = html;
+
+  // イベント
+  $('categoryList').querySelectorAll('.cat-tile').forEach(tile => {
+    tile.addEventListener('click', () => {
+      const key = tile.dataset.cat;
+      if (selectedCategories.has(key)) {
+        selectedCategories.delete(key);
+        tile.classList.remove('selected');
+      } else {
+        selectedCategories.add(key);
+        tile.classList.add('selected');
+      }
+    });
+  });
+}
+
+// ============================================================
+// カードデッキ生成
+// ============================================================
+function buildDeck(categoryKeys, maxCards) {
+  let cards = [];
+  categoryKeys.forEach(key => {
+    if (key === 'dots') {
+      // ドッツカード: 1〜100から生成
+      for (let i = 1; i <= 100; i++) {
+        cards.push({ type: 'dots', count: i, name: String(i) });
+      }
+    } else if (key === 'custom') {
+      const custom = loadCustomCards();
+      custom.forEach(c => cards.push({ type: 'emoji', emoji: c.emoji, name: c.name }));
+    } else if (key === 'hiragana' || key === 'katakana') {
+      CARD_DATA[key].forEach(ch => cards.push({ type: 'char', char: ch, name: ch }));
+    } else if (key === 'numbers' || key === 'kanji') {
+      CARD_DATA[key].forEach(c => cards.push({ type: 'char', char: c.char, name: c.name }));
+    } else if (key === 'colors') {
+      CARD_DATA[key].forEach(c => cards.push({ type: 'color', emoji: c.emoji, name: c.name, bg: c.bg }));
     } else {
-      parts = line.split(',');
-    }
-    if (parts.length >= 2) {
-      const front = parts[0].trim();
-      const back = parts[1].trim();
-      if (front && back) {
-        words.push({ front, back });
+      const data = CARD_DATA[key];
+      if (data) {
+        data.forEach(c => cards.push({ type: 'emoji', emoji: c.emoji, name: c.name }));
       }
     }
+  });
+
+  // シャッフル
+  cards = shuffle(cards);
+
+  // 枚数制限
+  if (maxCards && cards.length > maxCards) {
+    cards = cards.slice(0, maxCards);
   }
-  return words;
+  return cards;
 }
 
-// === LocalStorage ===
-function getSavedLists() {
-  try {
-    return JSON.parse(localStorage.getItem('flashcard_lists') || '{}');
-  } catch { return {}; }
-}
-
-function saveList(name, words) {
-  const lists = getSavedLists();
-  lists[name] = words;
-  localStorage.setItem('flashcard_lists', JSON.stringify(lists));
-}
-
-function deleteList(name) {
-  const lists = getSavedLists();
-  delete lists[name];
-  localStorage.setItem('flashcard_lists', JSON.stringify(lists));
-}
-
-// === 保存済みリスト表示 ===
-function renderSavedLists() {
-  const lists = getSavedLists();
-  const keys = Object.keys(lists);
-  const container = $('savedLists');
-
-  if (keys.length === 0) {
-    container.innerHTML = '';
-    return;
-  }
-
-  container.innerHTML = '<div class="saved-lists-title">ほぞんした リスト</div>' +
-    keys.map(name => `
-      <div class="saved-list-item" data-name="${name.replace(/"/g, '&quot;')}">
-        <div class="list-info">
-          <div class="list-name">${name}</div>
-          <div class="list-count">${lists[name].length} もん</div>
-        </div>
-        <div class="list-actions">
-          <button class="edit-btn" data-edit="${name.replace(/"/g, '&quot;')}">✏</button>
-          <button class="delete-btn" data-delete="${name.replace(/"/g, '&quot;')}">🗑</button>
-          <span class="play-arrow">▶</span>
-        </div>
-      </div>
-    `).join('');
-
-  // イベント：リスト選択
-  container.querySelectorAll('.saved-list-item').forEach(item => {
-    item.addEventListener('click', e => {
-      if (e.target.closest('.delete-btn')) return;
-      if (e.target.closest('.edit-btn')) return;
-      const name = item.dataset.name;
-      const words = getSavedLists()[name];
-      if (words) startGame(name, words);
-    });
-  });
-
-  // イベント：編集
-  container.querySelectorAll('.edit-btn').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      const name = btn.dataset.edit;
-      const words = getSavedLists()[name];
-      if (words) openEditScreen(name, words);
-    });
-  });
-
-  // イベント：削除
-  container.querySelectorAll('.delete-btn').forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.stopPropagation();
-      const name = btn.dataset.delete;
-      if (confirm(`「${name}」を けしますか？`)) {
-        deleteList(name);
-        renderSavedLists();
-      }
-    });
-  });
-}
-
-// === 編集画面 ===
-let editingListName = '';
-
-function escapeHtml(str) {
-  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-function openEditScreen(name, words) {
-  editingListName = name;
-  $('editListName').value = name;
-  renderEditRows(words);
-  if (words.length === 0) addWordRow();
-  showScreen('editScreen');
-}
-
-function renderEditRows(words) {
-  $('editWordRows').innerHTML = words.map(w => `
-    <div class="edit-row">
-      <input class="edit-front" value="${escapeHtml(w.front)}" placeholder="おもて">
-      <span class="edit-arrow">→</span>
-      <input class="edit-back" value="${escapeHtml(w.back)}" placeholder="うら">
-      <button class="row-delete-btn">✕</button>
-    </div>
-  `).join('');
-  bindRowDeleteButtons();
-}
-
-function bindRowDeleteButtons() {
-  $('editWordRows').querySelectorAll('.row-delete-btn').forEach(btn => {
-    btn.addEventListener('click', () => btn.closest('.edit-row').remove());
-  });
-}
-
-function addWordRow() {
-  const row = document.createElement('div');
-  row.className = 'edit-row';
-  row.innerHTML = `
-    <input class="edit-front" placeholder="おもて">
-    <span class="edit-arrow">→</span>
-    <input class="edit-back" placeholder="うら">
-    <button class="row-delete-btn">✕</button>
-  `;
-  row.querySelector('.row-delete-btn').addEventListener('click', () => row.remove());
-  $('editWordRows').appendChild(row);
-  row.querySelector('.edit-front').focus();
-}
-
-function saveEditedList() {
-  const newName = $('editListName').value.trim() || editingListName;
-  const rows = $('editWordRows').querySelectorAll('.edit-row');
-  const words = [];
-  rows.forEach(row => {
-    const front = row.querySelector('.edit-front').value.trim();
-    const back = row.querySelector('.edit-back').value.trim();
-    if (front && back) words.push({ front, back });
-  });
-  if (words.length === 0) {
-    alert('たんごが 0こです。\nすくなくとも 1つは いれてください。');
-    return;
-  }
-  if (newName !== editingListName) deleteList(editingListName);
-  saveList(newName, words);
-  renderSavedLists();
-  showScreen('topScreen');
-}
-
-$('btnNewList').addEventListener('click', () => openEditScreen('あたらしいリスト', []));
-$('btnEditBack').addEventListener('click', () => showScreen('topScreen'));
-$('btnEditSave').addEventListener('click', saveEditedList);
-$('btnAddWord').addEventListener('click', addWordRow);
-
-// === ゲーム開始 ===
-function startGame(name, words) {
-  currentListName = name;
-  allWords = [...words];
-  correctWords = [];
-  retryWords = [];
-  currentDeck = shuffle([...words]);
-  currentIndex = 0;
-  showScreen('cardScreen');
-  showCard();
-}
-
-// === Fisher-Yates シャッフル ===
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -744,134 +1049,483 @@ function shuffle(arr) {
   return arr;
 }
 
-// === カード表示 ===
-function showCard() {
-  const card = $('card');
-  const word = currentDeck[currentIndex];
+// ============================================================
+// 音声システム
+// ============================================================
+let speechSynth = window.speechSynthesis;
+let japaneseVoice = null;
 
-  // フォントサイズ調整（文字数に応じて）
-  const frontSize = word.front.length > 10 ? '1.8rem' : word.front.length > 5 ? '2.2rem' : '2.5rem';
-  const backSize = word.back.length > 10 ? '1.8rem' : word.back.length > 5 ? '2.2rem' : '2.5rem';
+function initVoice() {
+  const voices = speechSynth.getVoices();
+  japaneseVoice = voices.find(v => v.lang === 'ja-JP') ||
+                  voices.find(v => v.lang.startsWith('ja')) || null;
+}
+speechSynth.onvoiceschanged = initVoice;
+initVoice();
 
-  $('cardFront').textContent = word.front;
-  $('cardFront').style.fontSize = frontSize;
-  $('cardBack').textContent = word.back;
-  $('cardBack').style.fontSize = backSize;
-
-  // カードをリセット（アニメーションなしで）
-  card.style.transition = 'none';
-  card.classList.remove('flipped');
-  // 強制リフロー
-  card.offsetHeight;
-  card.style.transition = '';
-
-  // 判定ボタンを隠す
-  $('judgeButtons').classList.remove('visible');
-  $('tapHint').style.display = '';
-
-  // プログレス更新
-  const total = currentDeck.length;
-  const done = currentIndex;
-  $('progressText').textContent = `${done + 1} / ${total}`;
-  $('progressBar').style.width = `${(done / total) * 100}%`;
+function speak(text, onEnd) {
+  if (!settings.voiceEnabled || !speechSynth) {
+    if (onEnd) onEnd();
+    return;
+  }
+  speechSynth.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  if (japaneseVoice) u.voice = japaneseVoice;
+  u.lang = 'ja-JP';
+  u.rate = 1.0;
+  u.pitch = 1.1;
+  if (onEnd) u.onend = onEnd;
+  speechSynth.speak(u);
 }
 
-// === カードフリップ ===
-$('cardContainer').addEventListener('click', () => {
-  const card = $('card');
-  if (card.classList.contains('flipped')) return; // 既にめくれている
-  card.classList.add('flipped');
-  $('judgeButtons').classList.add('visible');
-  $('tapHint').style.display = 'none';
-});
+// ============================================================
+// ドッツカード描画
+// ============================================================
+function renderDots(canvas, count) {
+  const dpr = window.devicePixelRatio || 1;
+  const size = canvas.clientWidth;
+  canvas.width = size * dpr;
+  canvas.height = size * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, size, size);
 
-// === 判定ボタン ===
-let judging = false; // 二重クリック防止
-$('btnCorrect').addEventListener('click', () => {
-  if (judging) return;
-  judging = true;
-  correctWords.push(currentDeck[currentIndex]);
-  nextCard();
-});
+  const maxR = size * 0.055;
+  const minR = size * 0.012;
+  const r = Math.max(minR, maxR - (count / 100) * (maxR - minR));
+  const pad = r * 2.5;
 
-$('btnRetry').addEventListener('click', () => {
-  if (judging) return;
-  judging = true;
-  retryWords.push(currentDeck[currentIndex]);
-  nextCard();
-});
-
-function nextCard() {
-  currentIndex++;
-  judging = false;
-  if (currentIndex >= currentDeck.length) {
-    showResult();
+  const dots = [];
+  if (count <= 50) {
+    // ランダム配置（リジェクションサンプリング）
+    for (let i = 0; i < count; i++) {
+      let x, y, ok = false, att = 0;
+      while (!ok && att < 200) {
+        x = pad + Math.random() * (size - 2 * pad);
+        y = pad + Math.random() * (size - 2 * pad);
+        ok = dots.every(d => Math.hypot(d.x - x, d.y - y) >= r * 2.3);
+        att++;
+      }
+      dots.push({ x, y });
+    }
   } else {
-    showCard();
+    // グリッド+ジッター
+    const cols = Math.ceil(Math.sqrt(count * 1.2));
+    const rows = Math.ceil(count / cols);
+    const cellW = (size - 2 * pad) / cols;
+    const cellH = (size - 2 * pad) / rows;
+    let idx = 0;
+    for (let row = 0; row < rows && idx < count; row++) {
+      for (let col = 0; col < cols && idx < count; col++) {
+        const cx = pad + col * cellW + cellW / 2 + (Math.random() - 0.5) * cellW * 0.4;
+        const cy = pad + row * cellH + cellH / 2 + (Math.random() - 0.5) * cellH * 0.4;
+        dots.push({ x: cx, y: cy });
+        idx++;
+      }
+    }
+  }
+
+  dots.forEach(d => {
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, r, 0, Math.PI * 2);
+    ctx.fillStyle = '#e74c3c';
+    ctx.fill();
+  });
+}
+
+// ============================================================
+// フラッシュエンジン
+// ============================================================
+function startFlashSession(deck) {
+  flashDeck = deck;
+  flashIndex = 0;
+  flashPaused = false;
+  $('btnPause').textContent = '⏸';
+  $('btnMute').textContent = settings.voiceEnabled ? '🔊' : '🔇';
+  showScreen('flashScreen');
+  updateFlashProgress();
+
+  // カテゴリ名を取得して声かけ
+  const catNames = [...new Set(lastSessionCategories.map(k => CATEGORIES[k]?.name || ''))].filter(Boolean).join('・');
+  const openingText = `いまから フラッシュカードを みていくよ。${catNames || 'いろいろな'}カード`;
+
+  speak(openingText, () => {
+    setTimeout(() => showFlashCard(), 300);
+  });
+
+  // 音声が無効の場合は直接開始
+  if (!settings.voiceEnabled) {
+    setTimeout(() => showFlashCard(), 500);
   }
 }
 
-// === 結果表示 ===
-function showResult() {
-  const total = currentDeck.length;
-  const correct = correctWords.length;
-  const pct = Math.round((correct / total) * 100);
-
-  $('resultScore').textContent = pct + '%';
-  $('resultDetail').textContent = `${correct} / ${total} もん せいかい`;
-
-  if (pct === 100) {
-    $('resultPerfect').textContent = '🎉 パーフェクト！すごい！';
-  } else if (pct >= 80) {
-    $('resultPerfect').textContent = '✨ よくできました！';
-  } else {
-    $('resultPerfect').textContent = '';
+function showFlashCard() {
+  if (flashIndex >= flashDeck.length) {
+    showComplete();
+    return;
   }
 
-  // 間違えた単語リスト
-  if (retryWords.length > 0) {
-    $('retryWords').style.display = '';
-    $('retryWordsList').innerHTML = retryWords.map(w =>
-      `<div class="retry-word-item"><span>${w.front}</span><span>${w.back}</span></div>`
-    ).join('');
-    $('btnRetryAll').style.display = '';
-  } else {
-    $('retryWords').style.display = 'none';
-    $('btnRetryAll').style.display = 'none';
+  const card = flashDeck[flashIndex];
+  const area = $('flashCard');
+  const overlay = $('outputOverlay');
+
+  // アウトプットモードリセット
+  overlay.classList.add('hidden');
+
+  // カードHTML生成
+  area.innerHTML = renderCardHTML(card, false);
+  area.className = 'flash-card card-enter';
+
+  // ドッツカードはCanvas描画
+  if (card.type === 'dots') {
+    requestAnimationFrame(() => {
+      const canvas = area.querySelector('.dots-canvas');
+      if (canvas) renderDots(canvas, card.count);
+    });
   }
 
-  // プログレスバーを100%に
-  $('progressBar').style.width = '100%';
+  updateFlashProgress();
 
-  showScreen('resultScreen');
+  const canFlipCard = settings.bothSideFlash && card.type !== 'char' && card.type !== 'dots';
+
+  if (settings.outputMode) {
+    // アウトプットモード: 絵を見せて「？」→ タップで名前表示 → 次へ
+    // 音声は最初に読まない（子どもに考えさせる）
+    flashTimer = setTimeout(() => {
+      overlay.classList.remove('hidden');
+    }, 800);
+
+  } else if (canFlipCard) {
+    // 両面フラッシュモード（アウトプットなし）: 絵→テキスト自動切替
+    speak(card.name);
+    const flipTime = settings.speed * 600;
+    const totalTime = settings.speed * 1000;
+
+    flashTimer = setTimeout(() => {
+      area.classList.add('card-flip-to-text');
+      setTimeout(() => {
+        area.innerHTML = renderCardHTML(card, true);
+        area.classList.remove('card-flip-to-text');
+      }, 125);
+    }, flipTime);
+
+    setTimeout(() => {
+      if (!flashPaused) advanceFlash();
+    }, totalTime);
+
+  } else {
+    // 通常モード: 音声読み上げ + 自動進行
+    speak(card.name);
+    flashTimer = setTimeout(() => {
+      if (!flashPaused) advanceFlash();
+    }, settings.speed * 1000);
+  }
 }
 
-// === 結果画面のボタン ===
-$('btnRetryAll').addEventListener('click', () => {
-  // 間違えたものだけで再挑戦
-  correctWords = [];
-  currentDeck = shuffle([...retryWords]);
-  retryWords = [];
-  currentIndex = 0;
-  showScreen('cardScreen');
-  showCard();
+function renderCardHTML(card, textSide) {
+  if (textSide) {
+    // 両面フラッシュのテキスト面
+    return `<div class="flash-card-name" style="font-size:clamp(2.5rem,8vw,4rem);">${card.name}</div>`;
+  }
+
+  switch (card.type) {
+    case 'emoji':
+      return `<div class="flash-card-emoji">${card.emoji}</div>
+              <div class="flash-card-name">${card.name}</div>`;
+    case 'char':
+      return `<div class="flash-card-char">${card.char}</div>
+              ${card.char !== card.name ? `<div class="flash-card-sub">${card.name}</div>` : ''}`;
+    case 'dots':
+      return `<canvas class="dots-canvas"></canvas>
+              <div class="flash-card-name">${card.name}</div>`;
+    case 'color':
+      return `<div style="width:clamp(80px,30vw,150px);height:clamp(80px,30vw,150px);border-radius:50%;background:${card.bg};margin-bottom:12px;"></div>
+              <div class="flash-card-name">${card.name}</div>`;
+    default:
+      return `<div class="flash-card-name">${card.name}</div>`;
+  }
+}
+
+function advanceFlash() {
+  clearTimeout(flashTimer);
+  const area = $('flashCard');
+  area.className = 'flash-card card-exit';
+
+  setTimeout(() => {
+    flashIndex++;
+    if (flashIndex >= flashDeck.length) {
+      showComplete();
+    } else {
+      showFlashCard();
+    }
+  }, 130);
+}
+
+function updateFlashProgress() {
+  const total = flashDeck.length;
+  const current = flashIndex + 1;
+  $('flashProgressText').textContent = `${current} / ${total}`;
+  $('flashProgressBar').style.width = `${(flashIndex / total) * 100}%`;
+}
+
+function stopFlash() {
+  clearTimeout(flashTimer);
+  speechSynth.cancel();
+  showScreen('homeScreen');
+}
+
+// ============================================================
+// 完了画面
+// ============================================================
+function showComplete() {
+  clearTimeout(flashTimer);
+  speechSynth.cancel();
+  $('completeDetail').textContent = `${flashDeck.length}まい みたよ！`;
+  showScreen('completeScreen');
+  showConfetti();
+  speak('おしまい！よくがんばったね！');
+}
+
+function showConfetti() {
+  const emojis = ['🎉','⭐','🌟','✨','💫','🎊','🌈','💖'];
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+
+  for (let i = 0; i < 20; i++) {
+    const conf = document.createElement('div');
+    conf.className = 'confetti';
+    conf.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    conf.style.left = Math.random() * 100 + '%';
+    conf.style.animationDelay = Math.random() * 1 + 's';
+    conf.style.fontSize = (1 + Math.random()) + 'rem';
+    container.appendChild(conf);
+  }
+
+  setTimeout(() => container.remove(), 4000);
+}
+
+// ============================================================
+// 設定画面
+// ============================================================
+function updateSettingsUI() {
+  $('speedSlider').value = settings.speed;
+  $('speedValue').textContent = settings.speed.toFixed(1) + 'びょう';
+  $('toggleVoice').className = 'toggle-switch' + (settings.voiceEnabled ? ' on' : '');
+  $('toggleBothSide').className = 'toggle-switch' + (settings.bothSideFlash ? ' on' : '');
+  $('toggleOutput').className = 'toggle-switch' + (settings.outputMode ? ' on' : '');
+  $('customCardCount').textContent = loadCustomCards().length + 'まい';
+}
+
+// ============================================================
+// カスタムカード編集
+// ============================================================
+function renderCustomRows() {
+  const cards = loadCustomCards();
+  const container = $('customRows');
+  container.innerHTML = cards.map((c, i) => `
+    <div class="custom-row" data-idx="${i}">
+      <input class="custom-emoji-input" value="${c.emoji}" placeholder="🎈" maxlength="4">
+      <input class="custom-name-input" value="${escapeHtml(c.name)}" placeholder="なまえ">
+      <button class="custom-delete-btn">✕</button>
+    </div>
+  `).join('');
+
+  container.querySelectorAll('.custom-delete-btn').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.custom-row').remove());
+  });
+}
+
+function addCustomRow() {
+  const row = document.createElement('div');
+  row.className = 'custom-row';
+  row.innerHTML = `
+    <input class="custom-emoji-input" placeholder="🎈" maxlength="4">
+    <input class="custom-name-input" placeholder="なまえ">
+    <button class="custom-delete-btn">✕</button>
+  `;
+  row.querySelector('.custom-delete-btn').addEventListener('click', () => row.remove());
+  $('customRows').appendChild(row);
+  row.querySelector('.custom-emoji-input').focus();
+}
+
+function saveCustom() {
+  const rows = $('customRows').querySelectorAll('.custom-row');
+  const cards = [];
+  rows.forEach(row => {
+    const emoji = row.querySelector('.custom-emoji-input').value.trim();
+    const name = row.querySelector('.custom-name-input').value.trim();
+    if (emoji && name) cards.push({ emoji, name });
+  });
+  saveCustomCards(cards);
+  updateSettingsUI();
+  showScreen('settingsScreen');
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+// ============================================================
+// イベントリスナー
+// ============================================================
+
+// ホーム画面 - 年齢選択
+$('ageGrid').addEventListener('click', e => {
+  const btn = e.target.closest('.age-btn');
+  if (btn) applyAgeMode(btn.dataset.age);
 });
 
-$('btnRestart').addEventListener('click', () => {
-  startGame(currentListName, allWords);
+// クイックスタート
+$('btnQuickStart').addEventListener('click', () => {
+  const cats = AGE_MODES[settings.ageMode].categories;
+  lastSessionCategories = cats;
+  const deck = buildDeck(cats, settings.sessionSize);
+  if (deck.length === 0) { alert('カードがありません'); return; }
+  lastSessionDeck = deck;
+  startFlashSession(deck);
 });
 
-$('btnBackToTop').addEventListener('click', () => {
-  showScreen('topScreen');
+// カテゴリ選択へ
+$('btnSelectCategory').addEventListener('click', () => {
+  selectedCategories = new Set(AGE_MODES[settings.ageMode].categories);
+  renderCategoryList();
+  showScreen('categoryScreen');
 });
 
-// === ServiceWorker登録 ===
+// カテゴリ画面戻る
+$('btnCatBack').addEventListener('click', () => showScreen('homeScreen'));
+
+// セッションサイズ
+document.querySelectorAll('.size-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    settings.sessionSize = parseInt(btn.dataset.size);
+    saveSettings();
+  });
+});
+
+// カテゴリ選択からスタート
+$('btnStartFlash').addEventListener('click', () => {
+  if (selectedCategories.size === 0) { alert('カテゴリを えらんでね'); return; }
+  lastSessionCategories = [...selectedCategories];
+  const deck = buildDeck(lastSessionCategories, settings.sessionSize);
+  if (deck.length === 0) { alert('カードがありません'); return; }
+  lastSessionDeck = deck;
+  startFlashSession(deck);
+});
+
+// フラッシュ画面コントロール
+$('btnPause').addEventListener('click', () => {
+  flashPaused = !flashPaused;
+  $('btnPause').textContent = flashPaused ? '▶' : '⏸';
+  if (!flashPaused) {
+    // 再開
+    showFlashCard();
+  } else {
+    clearTimeout(flashTimer);
+    speechSynth.cancel();
+  }
+});
+
+$('btnMute').addEventListener('click', () => {
+  settings.voiceEnabled = !settings.voiceEnabled;
+  $('btnMute').textContent = settings.voiceEnabled ? '🔊' : '🔇';
+  saveSettings();
+});
+
+$('btnStopFlash').addEventListener('click', stopFlash);
+
+// アウトプットモードのタップ
+$('outputOverlay').addEventListener('click', () => {
+  $('outputOverlay').classList.add('hidden');
+  const card = flashDeck[flashIndex];
+  const area = $('flashCard');
+  const canFlip = settings.bothSideFlash && card.type !== 'char' && card.type !== 'dots';
+
+  // 名前を読み上げ
+  speak(card.name);
+
+  if (canFlip) {
+    // 両面フラッシュ: テキスト面を表示してから進む
+    area.classList.add('card-flip-to-text');
+    setTimeout(() => {
+      area.innerHTML = renderCardHTML(card, true);
+      area.classList.remove('card-flip-to-text');
+      setTimeout(() => advanceFlash(), 800);
+    }, 125);
+  } else {
+    setTimeout(() => advanceFlash(), 800);
+  }
+});
+
+// 完了画面
+$('btnReplay').addEventListener('click', () => {
+  const deck = shuffle([...lastSessionDeck]);
+  startFlashSession(deck);
+});
+$('btnChangeCategory').addEventListener('click', () => {
+  selectedCategories = new Set(lastSessionCategories);
+  renderCategoryList();
+  showScreen('categoryScreen');
+});
+$('btnCompleteHome').addEventListener('click', () => showScreen('homeScreen'));
+
+// 設定画面
+$('btnSettings').addEventListener('click', () => {
+  updateSettingsUI();
+  showScreen('settingsScreen');
+});
+$('btnSettingsBack').addEventListener('click', () => showScreen('homeScreen'));
+
+$('settingsAgeRow').addEventListener('click', e => {
+  const btn = e.target.closest('.age-select-btn');
+  if (btn) applyAgeMode(btn.dataset.age);
+});
+
+$('speedSlider').addEventListener('input', e => {
+  settings.speed = parseFloat(e.target.value);
+  $('speedValue').textContent = settings.speed.toFixed(1) + 'びょう';
+  saveSettings();
+});
+
+$('toggleVoice').addEventListener('click', () => {
+  settings.voiceEnabled = !settings.voiceEnabled;
+  updateSettingsUI();
+  saveSettings();
+});
+$('toggleBothSide').addEventListener('click', () => {
+  settings.bothSideFlash = !settings.bothSideFlash;
+  updateSettingsUI();
+  saveSettings();
+});
+$('toggleOutput').addEventListener('click', () => {
+  settings.outputMode = !settings.outputMode;
+  updateSettingsUI();
+  saveSettings();
+});
+
+// カスタムカード
+$('btnEditCustom').addEventListener('click', () => {
+  renderCustomRows();
+  showScreen('customScreen');
+});
+$('btnCustomBack').addEventListener('click', () => showScreen('settingsScreen'));
+$('btnCustomSave').addEventListener('click', saveCustom);
+$('btnAddCustom').addEventListener('click', addCustomRow);
+
+// ============================================================
+// ServiceWorker登録
+// ============================================================
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
-// === 初期化 ===
-renderSavedLists();
+// ============================================================
+// 初期化
+// ============================================================
+loadSettings();
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flashcard-v1';
+const CACHE_NAME = 'shichida-flashcard-v1';
 const ASSETS = [
   './',
   './index.html',

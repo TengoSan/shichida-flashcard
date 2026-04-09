@@ -1,12 +1,12 @@
 {
-  "name": "フラッシュカード",
+  "name": "しちだしき フラッシュカード",
   "short_name": "フラッシュカード",
-  "description": "たんごリストで べんきょうする フラッシュカードアプリ",
+  "description": "七田式メソッドで みぎのうを きたえる フラッシュカードアプリ",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#667eea",
-  "theme_color": "#667eea",
+  "background_color": "#FF9A56",
+  "theme_color": "#FF6B8A",
   "icons": [
     {
       "src": "icon-192.png",
