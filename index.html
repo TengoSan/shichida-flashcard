@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>フラッシュカード</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'M PLUS Rounded 1c', 'Hiragino Kaku Gothic ProN', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  color: #333;
+  touch-action: manipulation;
+}
+.container {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* === 画面切り替え === */
+.screen { display: none; flex-direction: column; flex: 1; }
+.screen.active { display: flex; }
+
+/* === トップ画面 === */
+.top-screen { align-items: center; justify-content: center; gap: 24px; }
+.app-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  text-align: center;
+}
+.app-subtitle {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+  text-align: center;
+  margin-top: -12px;
+}
+
+/* === アップロードエリア === */
+.upload-area {
+  background: rgba(255,255,255,0.95);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 3px dashed #b8c1ec;
+  cursor: pointer;
+  transition: all 0.3s;
+  width: 100%;
+}
+.upload-area.dragover {
+  border-color: #667eea;
+  background: rgba(255,255,255,1);
+  transform: scale(1.02);
+}
+.upload-icon { font-size: 3rem; margin-bottom: 12px; }
+.upload-text { font-size: 1.1rem; font-weight: 700; color: #555; }
+.upload-hint { font-size: 0.85rem; color: #999; margin-top: 8px; }
+input[type="file"] { display: none; }
+
+/* === 保存済みリスト === */
+.saved-lists {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.saved-lists-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+}
+.saved-list-item {
+  background: rgba(255,255,255,0.95);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.saved-list-item:active { transform: scale(0.97); }
+.list-info { flex: 1; }
+.list-name { font-weight: 700; font-size: 1.05rem; }
+.list-count { font-size: 0.85rem; color: #888; margin-top: 2px; }
+.list-actions { display: flex; gap: 8px; align-items: center; }
+.delete-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: #ccc;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+.delete-btn:hover { color: #e74c3c; }
+.edit-btn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: #ccc;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+.edit-btn:hover { color: #667eea; }
+.play-arrow { font-size: 1.4rem; color: #667eea; }
+
+/* === 編集画面 === */
+.edit-screen { gap: 16px; padding-top: 20px; }
+.edit-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.edit-back-btn {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#editListName {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.9);
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #333;
+}
+.edit-save-btn {
+  background: #06d6a0;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 900;
+  font-family: inherit;
+  padding: 12px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(6,214,160,0.4);
+}
+.edit-word-rows {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  flex: 1;
+}
+.edit-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.edit-front, .edit-back {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #333;
+}
+.edit-arrow { color: rgba(255,255,255,0.7); font-size: 1.1rem; flex-shrink: 0; }
+.row-delete-btn {
+  background: none;
+  border: none;
+  color: #ddd;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px;
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+.row-delete-btn:hover { color: #e74c3c; }
+.add-word-btn {
+  width: 100%;
+  padding: 16px;
+  border: 2px dashed rgba(255,255,255,0.5);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.9);
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.add-word-btn:hover { background: rgba(255,255,255,0.2); }
+
+/* === カード画面 === */
+.card-screen { align-items: center; gap: 20px; }
+.progress-bar-wrap {
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: #ffd166;
+  border-radius: 4px;
+  transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-text {
+  color: rgba(255,255,255,0.9);
+  font-size: 0.9rem;
+  font-weight: 700;
+  align-self: flex-end;
+}
+
+/* === カード本体 === */
+.card-container {
+  perspective: 1000px;
+  width: 100%;
+  flex: 1;
+  max-height: 380px;
+  cursor: pointer;
+}
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card.flipped { transform: rotateY(180deg); }
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  font-size: 2.5rem;
+  font-weight: 900;
+  text-align: center;
+  word-break: break-word;
+  line-height: 1.3;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+.card-front {
+  background: #fff;
+  color: #333;
+}
+.card-back {
+  background: linear-gradient(135deg, #ffd166 0%, #ef476f 100%);
+  color: #fff;
+  transform: rotateY(180deg);
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.15);
+}
+.tap-hint {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+/* === 判定ボタン === */
+.judge-buttons {
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.judge-buttons.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+.judge-btn {
+  flex: 1;
+  padding: 18px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.3rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.judge-btn:active { transform: scale(0.95); }
+.btn-correct {
+  background: #06d6a0;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(6,214,160,0.4);
+}
+.btn-retry {
+  background: #ef476f;
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(239,71,111,0.4);
+}
+
+/* === 結果画面 === */
+.result-screen { align-items: center; justify-content: center; gap: 20px; }
+.result-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 24px;
+  padding: 32px 24px;
+  width: 100%;
+  text-align: center;
+}
+.result-title {
+  font-size: 1.6rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+.result-score {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #667eea;
+}
+.result-detail {
+  font-size: 1rem;
+  color: #888;
+  margin-top: 4px;
+}
+.result-perfect {
+  font-size: 1.5rem;
+  margin-top: 12px;
+}
+.retry-words {
+  background: rgba(255,255,255,0.95);
+  border-radius: 16px;
+  padding: 20px;
+  width: 100%;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.retry-words-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ef476f;
+  margin-bottom: 10px;
+}
+.retry-word-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.95rem;
+}
+.retry-word-item:last-child { border-bottom: none; }
+
+/* === 共通ボタン === */
+.action-btn {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: 16px;
+  font-size: 1.2rem;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.action-btn:active { transform: scale(0.95); }
+.btn-primary {
+  background: #fff;
+  color: #667eea;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.btn-secondary {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+/* === アニメーション === */
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.pop-in { animation: popIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- トップ画面 -->
+  <div id="topScreen" class="screen top-screen active">
+    <div class="app-title">フラッシュカード</div>
+    <div class="app-subtitle">たんごリストをよみこんで べんきょうしよう！</div>
+
+    <div class="upload-area" id="uploadArea">
+      <div class="upload-icon">📂</div>
+      <div class="upload-text">ファイルをえらぶ</div>
+      <div class="upload-hint">CSV・テキストファイル（カンマ or タブ区切り）</div>
+      <input type="file" id="fileInput" accept=".csv,.txt,.tsv">
+    </div>
+
+    <button class="action-btn btn-primary" id="btnNewList">✏ あたらしい リストを つくる</button>
+
+    <div class="saved-lists" id="savedLists"></div>
+  </div>
+
+  <!-- 編集画面 -->
+  <div id="editScreen" class="screen edit-screen">
+    <div class="edit-header">
+      <button class="edit-back-btn" id="btnEditBack">← もどる</button>
+      <input id="editListName" type="text" placeholder="リスト名">
+      <button class="edit-save-btn" id="btnEditSave">ほぞん</button>
+    </div>
+    <div id="editWordRows" class="edit-word-rows"></div>
+    <button class="add-word-btn" id="btnAddWord">＋ たんごを ついか</button>
+  </div>
+
+  <!-- カード画面 -->
+  <div id="cardScreen" class="screen card-screen">
+    <div class="progress-text" id="progressText">1 / 10</div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="card-container" id="cardContainer">
+      <div class="card" id="card">
+        <div class="card-face card-front" id="cardFront"></div>
+        <div class="card-face card-back" id="cardBack"></div>
+      </div>
+    </div>
+    <div class="tap-hint" id="tapHint">タップしてめくる</div>
+
+    <div class="judge-buttons" id="judgeButtons">
+      <button class="judge-btn btn-retry" id="btnRetry">✕ もういちど</button>
+      <button class="judge-btn btn-correct" id="btnCorrect">◯ わかった</button>
+    </div>
+  </div>
+
+  <!-- 結果画面 -->
+  <div id="resultScreen" class="screen result-screen">
+    <div class="result-card pop-in">
+      <div class="result-title">けっか</div>
+      <div class="result-score" id="resultScore">0%</div>
+      <div class="result-detail" id="resultDetail">0 / 0 もん せいかい</div>
+      <div class="result-perfect" id="resultPerfect"></div>
+    </div>
+    <div class="retry-words" id="retryWords" style="display:none;">
+      <div class="retry-words-title">もういちど れんしゅう するもの</div>
+      <div id="retryWordsList"></div>
+    </div>
+    <button class="action-btn btn-primary" id="btnRetryAll" style="display:none;">もういちど（まちがえたものだけ）</button>
+    <button class="action-btn btn-primary" id="btnRestart">はじめからやりなおす</button>
+    <button class="action-btn btn-secondary" id="btnBackToTop">トップにもどる</button>
+  </div>
+
+</div>
+
+<script>
+// === 状態管理 ===
+let currentDeck = [];      // 現在の出題リスト [{front, back}, ...]
+let currentIndex = 0;      // 現在のカード番号
+let correctWords = [];     // 正解した単語
+let retryWords = [];       // もう一度の単語
+let currentListName = '';  // 現在のリスト名
+let allWords = [];         // 元の全単語リスト
+
+// === DOM要素 ===
+const $ = id => document.getElementById(id);
+
+// === 画面切り替え ===
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(id).classList.add('active');
+}
+
+// === ファイルアップロード ===
+const uploadArea = $('uploadArea');
+const fileInput = $('fileInput');
+
+uploadArea.addEventListener('click', () => fileInput.click());
+uploadArea.addEventListener('dragover', e => {
+  e.preventDefault();
+  uploadArea.classList.add('dragover');
+});
+uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+uploadArea.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadArea.classList.remove('dragover');
+  if (e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener('change', e => {
+  if (e.target.files.length > 0) handleFile(e.target.files[0]);
+  fileInput.value = '';
+});
+
+function handleFile(file) {
+  const reader = new FileReader();
+  reader.onload = e => {
+    const text = e.target.result;
+    const words = parseWordList(text);
+    if (words.length === 0) {
+      alert('たんごが みつかりませんでした。\nCSVまたはタブ区切りのファイルを えらんでください。');
+      return;
+    }
+    // ファイル名から拡張子を除いたものをリスト名に
+    const name = file.name.replace(/\.[^.]+$/, '') || 'たんごリスト';
+    saveList(name, words);
+    renderSavedLists();
+    startGame(name, words);
+  };
+  reader.readAsText(file);
+}
+
+// === ファイル解析 ===
+function parseWordList(text) {
+  const lines = text.split(/\r?\n/).filter(line => line.trim() !== '');
+  if (lines.length === 0) return [];
+
+  const words = [];
+  // 1行目がヘッダーか判定（front/back, 表/裏, 英語/日本語 などが含まれるか）
+  const headerPatterns = /^(front|back|表|裏|英語|日本語|english|japanese|question|answer|問題|答え)/i;
+  let startIndex = 0;
+  if (lines.length > 1) {
+    const firstLine = lines[0];
+    // 区切り文字で分割してヘッダーパターンに一致するか確認
+    const parts = firstLine.includes('\t') ? firstLine.split('\t') : firstLine.split(',');
+    if (parts.length >= 2 && (headerPatterns.test(parts[0].trim()) || headerPatterns.test(parts[1].trim()))) {
+      startIndex = 1;
+    }
+  }
+
+  for (let i = startIndex; i < lines.length; i++) {
+    const line = lines[i];
+    let parts;
+    // タブ区切りを優先
+    if (line.includes('\t')) {
+      parts = line.split('\t');
+    } else {
+      parts = line.split(',');
+    }
+    if (parts.length >= 2) {
+      const front = parts[0].trim();
+      const back = parts[1].trim();
+      if (front && back) {
+        words.push({ front, back });
+      }
+    }
+  }
+  return words;
+}
+
+// === LocalStorage ===
+function getSavedLists() {
+  try {
+    return JSON.parse(localStorage.getItem('flashcard_lists') || '{}');
+  } catch { return {}; }
+}
+
+function saveList(name, words) {
+  const lists = getSavedLists();
+  lists[name] = words;
+  localStorage.setItem('flashcard_lists', JSON.stringify(lists));
+}
+
+function deleteList(name) {
+  const lists = getSavedLists();
+  delete lists[name];
+  localStorage.setItem('flashcard_lists', JSON.stringify(lists));
+}
+
+// === 保存済みリスト表示 ===
+function renderSavedLists() {
+  const lists = getSavedLists();
+  const keys = Object.keys(lists);
+  const container = $('savedLists');
+
+  if (keys.length === 0) {
+    container.innerHTML = '';
+    return;
+  }
+
+  container.innerHTML = '<div class="saved-lists-title">ほぞんした リスト</div>' +
+    keys.map(name => `
+      <div class="saved-list-item" data-name="${name.replace(/"/g, '&quot;')}">
+        <div class="list-info">
+          <div class="list-name">${name}</div>
+          <div class="list-count">${lists[name].length} もん</div>
+        </div>
+        <div class="list-actions">
+          <button class="edit-btn" data-edit="${name.replace(/"/g, '&quot;')}">✏</button>
+          <button class="delete-btn" data-delete="${name.replace(/"/g, '&quot;')}">🗑</button>
+          <span class="play-arrow">▶</span>
+        </div>
+      </div>
+    `).join('');
+
+  // イベント：リスト選択
+  container.querySelectorAll('.saved-list-item').forEach(item => {
+    item.addEventListener('click', e => {
+      if (e.target.closest('.delete-btn')) return;
+      if (e.target.closest('.edit-btn')) return;
+      const name = item.dataset.name;
+      const words = getSavedLists()[name];
+      if (words) startGame(name, words);
+    });
+  });
+
+  // イベント：編集
+  container.querySelectorAll('.edit-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const name = btn.dataset.edit;
+      const words = getSavedLists()[name];
+      if (words) openEditScreen(name, words);
+    });
+  });
+
+  // イベント：削除
+  container.querySelectorAll('.delete-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const name = btn.dataset.delete;
+      if (confirm(`「${name}」を けしますか？`)) {
+        deleteList(name);
+        renderSavedLists();
+      }
+    });
+  });
+}
+
+// === 編集画面 ===
+let editingListName = '';
+
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function openEditScreen(name, words) {
+  editingListName = name;
+  $('editListName').value = name;
+  renderEditRows(words);
+  if (words.length === 0) addWordRow();
+  showScreen('editScreen');
+}
+
+function renderEditRows(words) {
+  $('editWordRows').innerHTML = words.map(w => `
+    <div class="edit-row">
+      <input class="edit-front" value="${escapeHtml(w.front)}" placeholder="おもて">
+      <span class="edit-arrow">→</span>
+      <input class="edit-back" value="${escapeHtml(w.back)}" placeholder="うら">
+      <button class="row-delete-btn">✕</button>
+    </div>
+  `).join('');
+  bindRowDeleteButtons();
+}
+
+function bindRowDeleteButtons() {
+  $('editWordRows').querySelectorAll('.row-delete-btn').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('.edit-row').remove());
+  });
+}
+
+function addWordRow() {
+  const row = document.createElement('div');
+  row.className = 'edit-row';
+  row.innerHTML = `
+    <input class="edit-front" placeholder="おもて">
+    <span class="edit-arrow">→</span>
+    <input class="edit-back" placeholder="うら">
+    <button class="row-delete-btn">✕</button>
+  `;
+  row.querySelector('.row-delete-btn').addEventListener('click', () => row.remove());
+  $('editWordRows').appendChild(row);
+  row.querySelector('.edit-front').focus();
+}
+
+function saveEditedList() {
+  const newName = $('editListName').value.trim() || editingListName;
+  const rows = $('editWordRows').querySelectorAll('.edit-row');
+  const words = [];
+  rows.forEach(row => {
+    const front = row.querySelector('.edit-front').value.trim();
+    const back = row.querySelector('.edit-back').value.trim();
+    if (front && back) words.push({ front, back });
+  });
+  if (words.length === 0) {
+    alert('たんごが 0こです。\nすくなくとも 1つは いれてください。');
+    return;
+  }
+  if (newName !== editingListName) deleteList(editingListName);
+  saveList(newName, words);
+  renderSavedLists();
+  showScreen('topScreen');
+}
+
+$('btnNewList').addEventListener('click', () => openEditScreen('あたらしいリスト', []));
+$('btnEditBack').addEventListener('click', () => showScreen('topScreen'));
+$('btnEditSave').addEventListener('click', saveEditedList);
+$('btnAddWord').addEventListener('click', addWordRow);
+
+// === ゲーム開始 ===
+function startGame(name, words) {
+  currentListName = name;
+  allWords = [...words];
+  correctWords = [];
+  retryWords = [];
+  currentDeck = shuffle([...words]);
+  currentIndex = 0;
+  showScreen('cardScreen');
+  showCard();
+}
+
+// === Fisher-Yates シャッフル ===
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// === カード表示 ===
+function showCard() {
+  const card = $('card');
+  const word = currentDeck[currentIndex];
+
+  // フォントサイズ調整（文字数に応じて）
+  const frontSize = word.front.length > 10 ? '1.8rem' : word.front.length > 5 ? '2.2rem' : '2.5rem';
+  const backSize = word.back.length > 10 ? '1.8rem' : word.back.length > 5 ? '2.2rem' : '2.5rem';
+
+  $('cardFront').textContent = word.front;
+  $('cardFront').style.fontSize = frontSize;
+  $('cardBack').textContent = word.back;
+  $('cardBack').style.fontSize = backSize;
+
+  // カードをリセット（アニメーションなしで）
+  card.style.transition = 'none';
+  card.classList.remove('flipped');
+  // 強制リフロー
+  card.offsetHeight;
+  card.style.transition = '';
+
+  // 判定ボタンを隠す
+  $('judgeButtons').classList.remove('visible');
+  $('tapHint').style.display = '';
+
+  // プログレス更新
+  const total = currentDeck.length;
+  const done = currentIndex;
+  $('progressText').textContent = `${done + 1} / ${total}`;
+  $('progressBar').style.width = `${(done / total) * 100}%`;
+}
+
+// === カードフリップ ===
+$('cardContainer').addEventListener('click', () => {
+  const card = $('card');
+  if (card.classList.contains('flipped')) return; // 既にめくれている
+  card.classList.add('flipped');
+  $('judgeButtons').classList.add('visible');
+  $('tapHint').style.display = 'none';
+});
+
+// === 判定ボタン ===
+let judging = false; // 二重クリック防止
+$('btnCorrect').addEventListener('click', () => {
+  if (judging) return;
+  judging = true;
+  correctWords.push(currentDeck[currentIndex]);
+  nextCard();
+});
+
+$('btnRetry').addEventListener('click', () => {
+  if (judging) return;
+  judging = true;
+  retryWords.push(currentDeck[currentIndex]);
+  nextCard();
+});
+
+function nextCard() {
+  currentIndex++;
+  judging = false;
+  if (currentIndex >= currentDeck.length) {
+    showResult();
+  } else {
+    showCard();
+  }
+}
+
+// === 結果表示 ===
+function showResult() {
+  const total = currentDeck.length;
+  const correct = correctWords.length;
+  const pct = Math.round((correct / total) * 100);
+
+  $('resultScore').textContent = pct + '%';
+  $('resultDetail').textContent = `${correct} / ${total} もん せいかい`;
+
+  if (pct === 100) {
+    $('resultPerfect').textContent = '🎉 パーフェクト！すごい！';
+  } else if (pct >= 80) {
+    $('resultPerfect').textContent = '✨ よくできました！';
+  } else {
+    $('resultPerfect').textContent = '';
+  }
+
+  // 間違えた単語リスト
+  if (retryWords.length > 0) {
+    $('retryWords').style.display = '';
+    $('retryWordsList').innerHTML = retryWords.map(w =>
+      `<div class="retry-word-item"><span>${w.front}</span><span>${w.back}</span></div>`
+    ).join('');
+    $('btnRetryAll').style.display = '';
+  } else {
+    $('retryWords').style.display = 'none';
+    $('btnRetryAll').style.display = 'none';
+  }
+
+  // プログレスバーを100%に
+  $('progressBar').style.width = '100%';
+
+  showScreen('resultScreen');
+}
+
+// === 結果画面のボタン ===
+$('btnRetryAll').addEventListener('click', () => {
+  // 間違えたものだけで再挑戦
+  correctWords = [];
+  currentDeck = shuffle([...retryWords]);
+  retryWords = [];
+  currentIndex = 0;
+  showScreen('cardScreen');
+  showCard();
+});
+
+$('btnRestart').addEventListener('click', () => {
+  startGame(currentListName, allWords);
+});
+
+$('btnBackToTop').addEventListener('click', () => {
+  showScreen('topScreen');
+});
+
+// === ServiceWorker登録 ===
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+// === 初期化 ===
+renderSavedLists();
+</script>
+</body>
+</html>
